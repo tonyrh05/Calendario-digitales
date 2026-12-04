@@ -1,42 +1,31 @@
 ![](../../workflows/gds/badge.svg) ![](../../workflows/docs/badge.svg) ![](../../workflows/test/badge.svg) ![](../../workflows/fpga/badge.svg)
 
-# Tiny Tapeout Verilog Project Template
+# Calendario perpetuo BCD — IEEE Open Silicon Bootcamp 2026
 
-- [Read the documentation for project](docs/info.md)
+Proyecto del México–Bajío TRUST Hub para Tiny Tapeout. Calendario **DD/MM/AAAA** en BCD con meses de 28, 29, 30 o 31 días, años de 0000 a 9999 y la regla gregoriana completa de años bisiestos.
 
-## What is Tiny Tapeout?
+- [Documentación del proyecto (pines y funcionamiento)](docs/info.md)
 
-Tiny Tapeout is an educational project that aims to make it easier and cheaper than ever to get your digital and analog designs manufactured on a real chip.
+## Archivos
 
-To learn more and get started, visit https://tinytapeout.com.
+| Archivo | Contenido |
+|---|---|
+| `src/tt_um_calendario_perpetuo.v` | Módulo top con la interfaz de Tiny Tapeout: sincronizadores, antirrebote y multiplexor de salida |
+| `src/calendario_core.v` | Núcleo del calendario: días, meses, años, bisiesto y clasificador de mes |
+| `test/test.py` | Pruebas cocotb (RTL y gate level) |
+| `test/tb_exhaustivo.v` | Recorre todos los días de 0000 a 9999 contra un modelo de referencia |
 
-## Set up your Verilog project
+## Correr las pruebas en tu computadora
 
-1. Add your Verilog files to the `src` folder.
-2. Edit the [info.yaml](info.yaml) and update information about your project, paying special attention to the `source_files` and `top_module` properties. If you are upgrading an existing Tiny Tapeout project, check out our [online info.yaml migration tool](https://tinytapeout.github.io/tt-yaml-upgrade-tool/).
-3. Edit [docs/info.md](docs/info.md) and add a description of your project.
-4. Adapt the testbench to your design. See [test/README.md](test/README.md) for more information.
+```sh
+cd test
+pip install -r requirements.txt     # requiere también iverilog
+make                                # pruebas cocotb
+iverilog -g2012 -o tb_ex ../src/calendario_core.v tb_exhaustivo.v && vvp tb_ex   # prueba exhaustiva
+```
 
-The GitHub action will automatically build the ASIC files using [LibreLane](https://www.zerotoasiccourse.com/terminology/librelane/).
+## Recursos
 
-## Enable GitHub actions to build the results page
-
-- [Enabling GitHub Pages](https://tinytapeout.com/faq/#my-github-action-is-failing-on-the-pages-part)
-
-## Resources
-
-- [FAQ](https://tinytapeout.com/faq/)
-- [Digital design lessons](https://tinytapeout.com/digital_design/)
-- [Learn how semiconductors work](https://tinytapeout.com/siliwiz/)
-- [Join the community](https://tinytapeout.com/discord)
-- [Build your design locally](https://www.tinytapeout.com/guides/local-hardening/)
-
-## What next?
-
-- [Submit your design to the next shuttle](https://app.tinytapeout.com/).
-- Edit [this README](README.md) and explain your design, how it works, and how to test it.
-- Share your project on your social network of choice:
-  - LinkedIn [#tinytapeout](https://www.linkedin.com/search/results/content/?keywords=%23tinytapeout) [@TinyTapeout](https://www.linkedin.com/company/100708654/)
-  - Mastodon [#tinytapeout](https://chaos.social/tags/tinytapeout) [@matthewvenn](https://chaos.social/@matthewvenn)
-  - X (formerly Twitter) [#tinytapeout](https://twitter.com/hashtag/tinytapeout) [@tinytapeout](https://twitter.com/tinytapeout)
-  - Bluesky [@tinytapeout.com](https://bsky.app/profile/tinytapeout.com)
+- [FAQ de Tiny Tapeout](https://tinytapeout.com/faq/)
+- [Lecciones de diseño digital](https://tinytapeout.com/digital_design/)
+- [Habilitar GitHub Pages para el visor 3D](https://tinytapeout.com/faq/#my-github-action-is-failing-on-the-pages-part)
